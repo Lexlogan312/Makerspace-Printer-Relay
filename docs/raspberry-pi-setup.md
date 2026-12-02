@@ -1,12 +1,16 @@
 # Raspberry Pi setup
 
-This guide takes a brand-new Raspberry Pi 5 to a running relay. No Linux experience is needed:
+This guide takes a brand-new Raspberry Pi to a running relay. No Linux experience is needed:
 run the commands as written and check each result before moving on.
+
+A **Raspberry Pi 3B+, 4 or 5** works. They all have the same Wi-Fi chip, so every step is the
+same; only the power supply and the Device choice in step 1 differ. The makerspace's relay runs
+on a Pi 3B+.
 
 ```
  Bambu printers ──Wi-Fi──▶ wlan0: "MakerspacePrinters" hotspot (10.42.0.0/24, no internet)
                                    │
-                              Raspberry Pi 5 ── printer-relay service
+                              Raspberry Pi ── printer-relay service
                                    │
  Supabase ◀── internet ── eth0: Ethernet to the campus network
 ```
@@ -21,7 +25,9 @@ campus network, or from a browser with Raspberry Pi Connect (step 2).
 
 ## What you need
 
-- Raspberry Pi 5, the official 27 W USB-C power supply, and a microSD card (16 GB or more)
+- A Raspberry Pi 3B+, 4 or 5, its official power supply, and a microSD card (16 GB or more).
+  The supplies differ: Pi 3B+, 2.5 A micro-USB; Pi 4, 15 W USB-C; Pi 5, 27 W USB-C. A weaker
+  supply can make the Pi restart at random.
 - An Ethernet cable and a working campus Ethernet port.
 - A computer with [Raspberry Pi Imager](https://www.raspberrypi.com/software/), on the campus network
 - The Supabase project URL and **secret** key (`sb_secret_…`), with the database already set up
@@ -31,7 +37,7 @@ campus network, or from a browser with Raspberry Pi Connect (step 2).
 
 ## 1. Flash the SD card and find the Pi
 
-1. Open Raspberry Pi Imager → **Device:** Raspberry Pi 5 → **OS:** *Raspberry Pi OS (other) →
+1. Open Raspberry Pi Imager → **Device:** your model (Raspberry Pi 3, 4 or 5) → **OS:** *Raspberry Pi OS (other) →
    Raspberry Pi OS Lite (64-bit)* → **Storage:** your SD card.
 2. Fill in the customization settings:
    - Hostname: `makerspace-relay`

@@ -36,6 +36,8 @@ Do these in order. If you're only replacing one part (for example a new Pi), ski
 3. **Authentication → URL Configuration:** set **Site URL** to the website's address
    (`https://onu-3dprint.vercel.app`) and add `https://onu-3dprint.vercel.app/staff/reset-password`
    to **Redirect URLs**. Invitation and password-reset emails depend on this.
+   Under **Authentication → Emails → Templates**, paste in the invitation and password-reset
+   emails from the dashboard repository's `supabase/templates/` (its README lists the subjects).
 4. Note two values from **Project Settings**: the **Project URL** (Data API) and, under API Keys,
    the **publishable** key (`sb_publishable_…`, safe to put in the website) and the **secret**
    key (`sb_secret_…`, only ever on the Pi).
